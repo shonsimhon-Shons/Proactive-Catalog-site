@@ -1,83 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Reveal } from "./components/Reveal";
+import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
 
 /** Next/Image will request responsive widths; keep source modest for cache efficiency. */
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=75";
 
-/** Served from /public — intrinsic 1000×600 (5:3). */
-const BRAND_LOGO_SRC = "/לוגו פרואקטיב.png";
-
 const CATALOG_FLIPBOOK_URL =
   "https://heyzine.com/flip-book/de0a7eb03f.html#page/1";
-
-function BrandLogo({
-  variant,
-  priority,
-}: {
-  variant: "header" | "footer";
-  priority?: boolean;
-}) {
-  /* Intrinsic asset is 1000×600 — lock frame to 5:3 for crisp layout. */
-  const box =
-    variant === "header"
-      ? "relative h-12 w-[5rem] shrink-0 sm:h-14 sm:w-[5.8333rem] lg:h-16 lg:w-[6.6667rem]"
-      : "relative h-9 w-[3.75rem] shrink-0 sm:h-11 sm:w-[4.5833rem] md:h-12 md:w-[5rem]";
-
-  return (
-    <div className={box}>
-      <Image
-        src={BRAND_LOGO_SRC}
-        alt="פרואקטיב"
-        fill
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
-        sizes={
-          variant === "header"
-            ? "(max-width: 640px) 200px, (max-width: 1024px) 240px, 320px"
-            : "(max-width: 480px) 120px, (max-width: 768px) 144px, 176px"
-        }
-        className="object-contain object-center"
-      />
-    </div>
-  );
-}
 
 export default function Home() {
   return (
     <div className="relative flex min-h-full flex-col bg-brand-ink text-zinc-100">
-      <header className="absolute inset-x-0 top-0 z-20 border-b border-white/[0.06] bg-brand-ink/75 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm supports-[backdrop-filter]:bg-brand-ink/55">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:gap-6 sm:px-8 sm:py-5">
-          <Link
-            href="#"
-            className="inline-flex shrink-0 items-center rounded-md outline-offset-4 transition-[opacity,transform] duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent/40 active:scale-[0.98] active:opacity-80"
-            aria-label="פרואקטיב — ProActive Alpha"
-          >
-            <BrandLogo variant="header" priority />
-          </Link>
-          <nav className="flex shrink-0 items-center gap-1 text-sm font-medium text-zinc-300 sm:gap-8 sm:text-sm">
-            <a
-              href="#about"
-              className="hidden rounded-lg px-3 py-3 transition-colors hover:text-brand-accent sm:inline sm:px-0 sm:py-0"
-            >
-              אודות
-            </a>
-            <a
-              href="#services"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 py-2.5 transition-colors active:bg-white/5 hover:text-brand-accent sm:min-h-0 sm:min-w-0 sm:px-0 sm:py-0"
-            >
-              שירותים
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 py-2.5 transition-colors active:bg-white/5 hover:text-brand-accent sm:min-h-0 sm:min-w-0 sm:px-0 sm:py-0"
-            >
-              צור קשר
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader variant="home" />
 
       <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(5.75rem+env(safe-area-inset-top,0px))] sm:pb-24 sm:pt-32">
         <div className="absolute inset-0">
@@ -260,81 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer
-        id="contact"
-        className="mt-auto scroll-mt-24 border-t border-brand-line bg-brand-ink sm:scroll-mt-28"
-      >
-        <div className="mx-auto max-w-6xl px-4 py-12 pb-[max(2.5rem,env(safe-area-inset-bottom,0px)+1.5rem)] sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid gap-10 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <Reveal>
-              <div className="flex items-start gap-3.5 sm:gap-4">
-                <BrandLogo variant="footer" />
-                <div className="min-w-0">
-                  <p className="text-xl font-bold tracking-tight text-white sm:text-lg">
-                    ProActive Alpha
-                  </p>
-                  <p className="mt-2 max-w-md text-[0.8125rem] leading-relaxed text-zinc-500 sm:text-sm sm:text-brand-muted">
-                    שותפים תעשייתיים לצמיחה — משלב האפיון ועד האספקה בשטח.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delayMs={100}>
-              <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-accent sm:text-xs sm:font-semibold">
-                    יצירת קשר
-                  </p>
-                  <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-3">
-                    <li className="text-[0.8125rem] sm:text-sm">
-                      <a
-                        href="tel:+97235000000"
-                        className="flex min-h-11 items-center gap-2 rounded-lg py-1 text-zinc-100 transition-colors active:bg-white/5 sm:min-h-0 sm:inline sm:py-0 hover:text-brand-accent-soft"
-                      >
-                        <span className="shrink-0 text-zinc-500">טלפון</span>
-                        <span className="font-semibold underline decoration-white/15 underline-offset-4 sm:no-underline">
-                          +972-3-500-0000
-                        </span>
-                      </a>
-                    </li>
-                    <li className="text-[0.8125rem] sm:text-sm">
-                      <a
-                        href="mailto:info@proactive-alpha.com"
-                        className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg py-1 transition-colors active:bg-white/5 sm:min-h-0 sm:inline sm:py-0"
-                      >
-                        <span className="w-full shrink-0 text-zinc-500 sm:w-auto">
-                          דוא״ל
-                        </span>
-                        <span className="font-semibold text-white underline decoration-white/20 underline-offset-4 break-all sm:no-underline hover:text-brand-accent-soft">
-                          info@proactive-alpha.com
-                        </span>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-accent sm:text-xs sm:font-semibold">
-                    כתובת
-                  </p>
-                  <address className="mt-3 text-[0.8125rem] not-italic leading-relaxed text-zinc-400 sm:mt-4 sm:text-sm sm:text-zinc-300">
-                    רחוב התעשייה 12
-                    <br />
-                    אזור תעשייה, ישראל
-                  </address>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <div className="mt-10 flex flex-col gap-2 border-t border-white/[0.06] pt-6 text-[11px] leading-relaxed text-zinc-500 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-8 sm:text-xs">
-            <p>
-              © {new Date().getFullYear()} ProActive Alpha. כל הזכויות שמורות.
-            </p>
-            <p className="text-zinc-600 max-sm:text-center">
-              תכנון תעשייתי · דיוק הנדסי · שירות פרימיום
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

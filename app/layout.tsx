@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo } from "next/font/google";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const heebo = Heebo({
@@ -34,7 +35,7 @@ export default function RootLayout({
       className={`${heebo.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full touch-manipulation font-sans">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
