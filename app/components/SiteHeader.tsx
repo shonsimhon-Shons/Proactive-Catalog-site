@@ -19,12 +19,12 @@ type NavLink = {
 
 const NAV_LINKS: NavLink[] = [
   { href: "/", label: "עמוד הבית", isActive: (p) => p === "/" },
-  { href: "/about", label: "אודות", isActive: (p) => p === "/about" },
   {
     href: "/products",
     label: "מוצרים",
     isActive: (p) => p.startsWith("/products"),
   },
+  { href: "/about", label: "אודות", isActive: (p) => p === "/about" },
   { href: "/#contact", label: "צור קשר", isActive: () => false },
 ];
 

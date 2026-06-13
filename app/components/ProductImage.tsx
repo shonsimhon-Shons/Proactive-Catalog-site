@@ -2,15 +2,11 @@ import Image from "next/image";
 import type { ProductCategory } from "@/lib/types/product";
 
 const CATEGORY_ICONS: Partial<Record<ProductCategory, string>> = {
-  תאורה: "◈",
-  "אינסטלציה חשמלית": "⎔",
-  "כלי עבודה": "⚙",
   "כלי עבודה ידניים": "⚙",
-  "חשמל לבית ולתעשייה": "⌂",
-  "גינה וחצר": "❋",
-  "כבלים ומיגון": "═",
-  "מוצרי חשמל": "◎",
-  "ציוד טכני וברזל": "▣",
+  "פירזול ועיגון": "⊕",
+  "ציוד הרמה וקשירה": "⛓",
+  "רשתות וציוד נלווה לבנייה": "▦",
+  "כלי עבודה וציוד טכני": "▣",
 };
 
 /** Outer frame — consistent aspect sizing across cards and detail views. */
