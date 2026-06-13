@@ -374,6 +374,20 @@ export const products: Product[] = [
     vatIncluded: true,
     status: "hidden",
   },
+  {
+    id: "p-029",
+    slug: "stainless-steel-concrete-trowel",
+    name: "מאלג׳ החלקה לבטון מנירוסטה",
+    sku: "ללא מק״ט כרגע",
+    category: "כלי עבודה ידניים",
+    shortDescription:
+      "מאלג׳ נירוסטה מקצועי להחלקת בטון, מתאים לעבודות גמר, טיח ובנייה.",
+    price: null,
+    hasPrice: false,
+    image: "/products/stainless-steel-concrete-trowel.png",
+    vatIncluded: true,
+    status: "active",
+  },
 ];
 
 export function getActiveProducts(): Product[] {
@@ -400,5 +414,24 @@ export function searchProducts(query: string): Product[] {
       p.name.toLowerCase().includes(q) ||
       p.sku.toLowerCase().includes(q) ||
       p.shortDescription.toLowerCase().includes(q),
+  );
+}
+
+/**
+ * Homepage featured product slugs — edit this list to change the teaser section.
+ * TODO: Replace with Supabase `featured_products` flag or CMS ordering.
+ */
+export const FEATURED_PRODUCT_SLUGS = [
+  "led-panel-60x60",
+  "mcb-3p-63a",
+  "cable-nym-3x2-5",
+  "contactor-25a",
+  "wire-stripper-pro",
+  "steel-cabinet-800",
+] as const;
+
+export function getFeaturedProducts(): Product[] {
+  return FEATURED_PRODUCT_SLUGS.map((slug) => getProductBySlug(slug)).filter(
+    (p): p is Product => p != null,
   );
 }

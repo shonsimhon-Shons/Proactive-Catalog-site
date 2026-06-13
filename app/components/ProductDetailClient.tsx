@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/types/product";
 import { isOrderableProduct } from "@/lib/product-utils";
 import { useOrder } from "../context/OrderContext";
-import { ProductImagePlaceholder } from "./ProductImagePlaceholder";
+import { ProductImage } from "./ProductImage";
 import { ProductPrice } from "./ProductPrice";
 import { QuantitySelector } from "./QuantitySelector";
 import { QuoteRequestButton } from "./QuoteRequestButton";
@@ -30,9 +30,10 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
       <div className="overflow-hidden rounded-2xl border border-white/[0.06]">
-        <ProductImagePlaceholder
+        <ProductImage
           category={product.category}
           name={product.name}
+          image={product.image}
           className="aspect-square w-full"
           large
         />

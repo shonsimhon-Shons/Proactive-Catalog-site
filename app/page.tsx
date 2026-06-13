@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FeaturedProductsSection } from "./components/FeaturedProductsSection";
 import { Reveal } from "./components/Reveal";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -195,6 +196,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FeaturedProductsSection />
 
       <SiteFooter />
     </div>

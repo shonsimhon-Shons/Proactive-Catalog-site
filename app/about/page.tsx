@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/app/components/SiteFooter";
 import { Reveal } from "@/app/components/Reveal";
+import { buildAboutContactWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "אודות | ProActive Alpha",
@@ -106,12 +107,14 @@ export default function AboutPage() {
                 >
                   לקטלוג המוצרים
                 </Link>
-                <Link
-                  href="/#contact"
+                <a
+                  href={buildAboutContactWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] px-6 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
                 >
                   צור קשר
-                </Link>
+                </a>
               </div>
             </div>
           </Reveal>

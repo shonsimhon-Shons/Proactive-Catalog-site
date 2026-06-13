@@ -69,3 +69,10 @@ export function buildWhatsAppUrl(message: string): string {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encoded}`;
 }
+
+export const ABOUT_CONTACT_WHATSAPP_MESSAGE =
+  "שלום, אשמח לקבל פרטים נוספים לגבי פרואקטיב אלפא.";
+
+export function buildAboutContactWhatsAppUrl(): string {
+  return buildWhatsAppUrl(ABOUT_CONTACT_WHATSAPP_MESSAGE);
+}
